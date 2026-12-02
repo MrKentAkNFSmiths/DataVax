@@ -1006,6 +1006,39 @@ textarea {
   gap: 14px;
 }
 
+.share-password-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-password-row .input-field { min-width: 0; }
+.share-password-row .btn { flex: 0 0 auto; }
+
+.editor-meta-card :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.share-summary {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  font-size: 13px;
+}
+
+.share-summary h2 { margin-bottom: 8px; font-size: 14px; }
+
+.share-summary dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 12px;
+}
+
+.share-summary dt { color: var(--text-muted); }
+.share-summary dd { font-weight: 600; overflow-wrap: anywhere; }
+
 .CodeMirror {
   height: 430px !important;
   border-radius: var(--radius-sm);

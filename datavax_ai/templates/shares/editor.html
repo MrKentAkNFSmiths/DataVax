@@ -1,20 +1,21 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Новый шейр — DataVax{% endblock %}
+{% block title %}Создать ссылку — DataVax{% endblock %}
 
 {% block extra_css %}
 {% include 'includes/codemirror_assets.html' with mode='css' %}
+<link rel="stylesheet" href="{% static 'css/share-editor.css' %}">
 {% endblock %}
 
 {% block content %}
-<div style="margin-bottom:18px;">
-    <h1 style="font-size:22px;margin-bottom:4px;">Создать новый шейр</h1>
-    <p class="muted" style="font-size:13px;">Поделитесь фрагментом кода, файлом с устройства или документом по прямой URL-ссылке</p>
-</div>
+<div class="share-editor"><header class="share-editor-heading">
+    <h1>Создать ссылку</h1>
+    <p>Загрузите файл, вставьте код или укажите прямой адрес файла.</p>
+</header>
 
 <div class="editor-layout">
-    <section class="card editor-main-card">
+    <section class="editor-main-card">
         <div class="editor-tabs">
             <button type="button" class="tab-btn active" data-editor-tab="code">Редактор кода</button>
             <button type="button" class="tab-btn" data-editor-tab="file">Загрузка файла</button>
@@ -22,9 +23,9 @@
         </div>
 
         <div id="tabPanelCode">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap;">
+            <div class="share-language-row">
                 <label class="field-label" for="languageSelect">Подсветка синтаксиса</label>
-                <select id="languageSelect" class="select-field" style="width:220px;">
+                <select id="languageSelect" class="select-field">
                     {% for value, label in languages %}
                     <option value="{{ value }}">{{ label }}</option>
                     {% endfor %}
@@ -34,9 +35,9 @@
         </div>
 
         <div id="tabPanelFile" class="hidden">
-            <div id="editorFileDrop" class="quick-dropzone" style="min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div id="editorFileDrop" class="share-dropzone">
                 <input type="file" id="editorFileInput" class="hidden">
-                <div class="quick-dropzone-icon">
+                <div class="share-dropzone-icon">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="17 8 12 3 7 8"/>
@@ -50,17 +51,18 @@
         </div>
 
         <div id="tabPanelUrl" class="hidden">
-            <div class="field-group" style="padding:20px 0;">
-                <label class="field-label" for="remoteUrlInput">Прямая HTTP/HTTPS ссылка на файл</label>
+            <div class="field-group share-url-fields">
+                <label class="field-label" for="remoteUrlInput">Прямая ссылка на файл</label>
                 <input type="url" id="remoteUrlInput" class="input-field mono" placeholder="https://example.com/archive.zip">
                 <p class="muted" style="font-size:12px;">
-                    DataVax безопасно скачает файл (до {{ max_size_mb }} МБ) с проверкой сетевого адреса и создаст независимый шейр.
+                    Поддерживаются ссылки HTTP и HTTPS. Размер файла — до {{ max_size_mb }} МБ.
                 </p>
             </div>
         </div>
     </section>
 
-    <aside class="card editor-meta-card">
+    <aside class="editor-meta-card" aria-labelledby="shareSettingsTitle">
+        <h2 id="shareSettingsTitle">Настройки ссылки</h2>
         <div class="field-group">
             <label class="field-label" for="shareTitleInput">Название</label>
             <input type="text" id="shareTitleInput" class="input-field" placeholder="Например: Решение задачи №3">
@@ -85,9 +87,9 @@
 
         <div class="field-group">
             <label class="field-label" for="sharePasswordInput">Пароль доступа (необязательно)</label>
-            <div style="display:flex;gap:6px;">
-                <input type="password" id="sharePasswordInput" class="input-field" placeholder="Хранится в виде криптографического хеша">
-                <button type="button" id="togglePwdVisibility" class="btn btn-sm" title="Показать/скрыть">👁</button>
+            <div class="share-password-row">
+                <input type="password" id="sharePasswordInput" class="input-field">
+                <button type="button" id="togglePwdVisibility" class="btn btn-sm" aria-controls="sharePasswordInput">Показать</button>
             </div>
         </div>
 
@@ -101,15 +103,28 @@
             <input type="checkbox" id="shareSaveDriveCheck">
         </label>
         {% else %}
-        <div class="badge" style="padding:8px 10px;border-radius:8px;justify-content:center;">
+        <div class="share-guest-note">
             Публикация будет анонимной
         </div>
         {% endif %}
 
-        <button type="button" id="publishShareBtn" class="btn btn-primary" data-upload-url="{% url 'shares:upload' %}" style="width:100%;">
-            Опубликовать шейр
+        <section class="share-summary" aria-labelledby="shareSummaryTitle">
+            <h2 id="shareSummaryTitle">Условия доступа</h2>
+            <dl>
+                <dt>Формат</dt>
+                <dd>Автоматический адрес</dd>
+                <dt>Срок</dt>
+                <dd id="shareSummaryExpiry" aria-live="polite">1 день</dd>
+                <dt>Доступ</dt>
+                <dd id="shareSummaryAccess" aria-live="polite">Без пароля</dd>
+            </dl>
+        </section>
+
+        <button type="button" id="publishShareBtn" class="btn share-publish" data-upload-url="{% url 'shares:upload' %}">
+            Создать ссылку
         </button>
     </aside>
+</div>
 </div>
 {% endblock %}
 

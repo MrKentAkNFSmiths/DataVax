@@ -48,3 +48,26 @@ python manage.py runserver
 source .venv/bin/activate
 python manage.py test
 ```
+
+## Как использовались агентные скиллы
+
+Четыре роли доработали форму создания ссылки в редакторе `/new/`. Перед публикацией пользователь видит, какой адрес будет создан, сколько он действует и понадобится ли получателю пароль.
+
+| Роль | Скилл | Что получила следующая роль |
+|---|---|---|
+| Аналитик | [analyst](../.github/skills/analyst/SKILL.md) | [Постановку задачи](../coursework/link-form/brief.md) и [критерии приёмки](../coursework/link-form/spec.md). |
+| Дизайнер | [designer](../.github/skills/designer/SKILL.md) | [Описание интерфейса](../coursework/link-form/ui.md) с текстами состояний и поведением на узком экране. |
+| Разработчик | [developer](../.github/skills/developer/SKILL.md) | Реализацию сводки в [шаблоне редактора](templates/shares/editor.html), [клиентском скрипте](static/js/editor.js) и [стилях](static/css/main.css). |
+| Тестировщик | [qa](../.github/skills/qa/SKILL.md) | [Результаты приёмки](../coursework/link-form/review.md) с проверкой гостевого режима, аккаунта, клавиатуры и публикации с паролем. |
+
+В Edge проверили форму при ширине 360 px и публикацию с паролем. Все 26 тестов Django этой копии прошли.
+
+При ревью формы дизайнер также применил рекомендации [Unslop](https://github.com/heydamir/unslop/tree/main/skills/unslop). Конкретные изменения описаны в [ui.md](../coursework/link-form/ui.md#доработка-по-unslop).
+
+## Использование стороннего MCP
+
+Через инструмент `microsoft_docs_search` сервера Microsoft Learn выполнили запрос `Visual Studio Docker Compose run application stack docker compose up multi-container applications`. Сервер вернул [раздел документации по запуску через Docker Compose](https://learn.microsoft.com/visualstudio/docker/tutorials/tutorial-multi-container-app-mysql#run-the-application-stack-with-docker-compose). Мы открыли источник и сверили описание с [docker-compose.yml](docker-compose.yml) проекта.
+
+[Полный запрос и ответ сервера](../coursework/mcp/mcp-call.txt) · [Настройка MCP для VS Code](../.vscode/mcp.json)
+
+![Фрагмент реального запроса к Microsoft Learn MCP и ответа сервера](../coursework/mcp/mcp-result.png)

@@ -8,6 +8,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const LANG_KEY = "datavax_editor_lang_v2";
   const MAX_FILE_BYTES = parseInt(editorTextarea.getAttribute("data-max-bytes") || String(100 * 1024 * 1024), 10);
 
+  const pwdInput = document.getElementById("sharePasswordInput");
+  const expireSelect = document.getElementById("shareExpireSelect");
+  const summaryExpiry = document.getElementById("shareSummaryExpiry");
+  const summaryAccess = document.getElementById("shareSummaryAccess");
+
+  function updateAccessSummary() {
+    const expiry = expireSelect?.selectedOptions[0]?.textContent.trim();
+    const access = pwdInput?.value.trim() ? "Понадобится пароль" : "Без пароля";
+
+    if (summaryExpiry && expiry && summaryExpiry.textContent !== expiry) {
+      summaryExpiry.textContent = expiry;
+    }
+    if (summaryAccess && summaryAccess.textContent !== access) {
+      summaryAccess.textContent = access;
+    }
+  }
+
+  expireSelect?.addEventListener("change", updateAccessSummary);
+  pwdInput?.addEventListener("input", updateAccessSummary);
+  updateAccessSummary();
+
+  document.getElementById("togglePwdVisibility")?.addEventListener("click", (event) => {
+    if (!pwdInput) return;
+    const show = pwdInput.type === "password";
+    pwdInput.type = show ? "text" : "password";
+    event.currentTarget.textContent = show ? "Скрыть" : "Показать";
+  });
+
   const cm = CodeMirror.fromTextArea(editorTextarea, {
     mode: "text",
     theme: "tomorrow-night-eighties",
@@ -108,12 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Password show/hide
-  const pwdInput = document.getElementById("sharePasswordInput");
-  document.getElementById("togglePwdVisibility")?.addEventListener("click", () => {
-    if (!pwdInput) return;
-    pwdInput.type = pwdInput.type === "password" ? "text" : "password";
-  });
+
 
   // Submit share
   const submitBtn = document.getElementById("publishShareBtn");
@@ -124,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const title = titleInput?.value.trim() || "";
     const description = document.getElementById("shareDescriptionInput")?.value.trim() || "";
     const password = pwdInput?.value || "";
-    const expirePreset = document.getElementById("shareExpireSelect")?.value || "1d";
+    const expirePreset = expireSelect?.value || "1d";
     const isAnonEl = document.getElementById("shareAnonymousCheck");
     const saveDriveEl = document.getElementById("shareSaveDriveCheck");
 
@@ -168,7 +191,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (activeTab === "code") {
         localStorage.removeItem(DRAFT_KEY);
       }
-      window.DataVax.showToast("Шейр опубликован!", "success");
+      window.DataVax.showToast("Ссылка создана", "success");
       window.location.href = data.redirect_url;
     } catch (err) {
       window.DataVax.showToast(err.message, "error");
