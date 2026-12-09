@@ -25,6 +25,13 @@
             </div>
         </div>
 
+        {% if share.slug %}
+        <div class="share-slug-row">
+            <span class="share-slug mono">/s/{{ share.slug }}</span>
+            <button type="button" class="btn btn-sm" data-copy-text="{{ share_url }}">Скопировать ссылку</button>
+        </div>
+        {% endif %}
+
         <div class="share-meta-bar">
             {% if share.is_anonymous or not share.user %}
                 <span>Автор: <strong>Аноним</strong></span>
