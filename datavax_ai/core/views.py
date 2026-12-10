@@ -42,6 +42,12 @@ def api_docs_page(request: HttpRequest) -> HttpResponse:
     return render(request, "core/api_docs.html", {"base_url": base_url})
 
 
+def help_page(request: HttpRequest) -> HttpResponse:
+    """Single reference: site guide, FAQ and API."""
+    base_url = request.build_absolute_uri("/").rstrip("/")
+    return render(request, "core/help.html", {"base_url": base_url})
+
+
 def page_not_found(request: HttpRequest, exception=None) -> HttpResponse:
     """Render styled 404 page."""
     return render(request, "404.html", status=404)

@@ -715,3 +715,82 @@ textarea {
 .tab-btn:not(.active) {
   color: #23596c;
 }
+
+/* Home dock logo */
+
+.nav-home {
+  gap: 9px;
+  padding-left: 12px;
+}
+
+.nav-logo {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 3px 8px rgba(255, 255, 255, 0.9));
+}
+
+/* Help page */
+
+.help-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.help-hero {
+  padding: 30px;
+  border-radius: 38px;
+}
+
+.help-hero h1 {
+  font-size: 30px;
+  letter-spacing: -0.02em;
+  margin: 8px 0 10px;
+  color: #06303f;
+}
+
+.help-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.help-section {
+  padding: 24px;
+  border-radius: 32px;
+}
+
+.help-section h2 {
+  font-size: 21px;
+  color: #06303f;
+  margin-bottom: 12px;
+}
+
+.help-steps {
+  margin-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #21586b;
+}
+
+.help-steps li::marker {
+  color: #1f8fd0;
+  font-weight: 700;
+}
+
+.help-section-head {
+  padding: 18px 20px;
+  border-radius: 26px;
+  margin-bottom: 12px;
+}
+
+.help-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #14566b;
+  font-weight: 600;
+  border-bottom: 1px dashed rgba(20, 86, 107, 0.5);
+}
