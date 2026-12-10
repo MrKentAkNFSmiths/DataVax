@@ -78,6 +78,15 @@ def _is_ajax(request: HttpRequest) -> bool:
     )
 
 
+
+def _get_share_or_404(key: str) -> Share:
+    """Resolve a share by readable slug or by hash id."""
+    qs = Share.objects.select_related("asset", "user", "user__profile")
+    share = qs.filter(slug=key).first()
+    if share is not None:
+        return share
+    return get_object_or_404(qs, hash_id=key)
+
 def _session_unlock_key(hash_id: str) -> str:
     return f"share_{hash_id}_unlocked"
 
@@ -230,10 +239,10 @@ def share_detail_page(request: HttpRequest, hash_id: str) -> HttpResponse:
         form = SharePasswordForm(request.POST or None)
         if request.method == "POST" and form.is_valid():
             if share.verify_password(form.cleaned_data["password"]):
-                request.session[_session_unlock_key(hash_id)] = True
+                request.session[_session_unlock_key(share.hash_id)] = True
                 if _is_ajax(request):
                     return JsonResponse({"success": True})
-                return redirect("shares:detail", hash_id=hash_id)
+                return redirect("shares:detail", hash_id=share.slug or share.hash_id)
             error_msg = "Неверный пароль доступа."
             if _is_ajax(request):
                 return JsonResponse({"success": False, "error": error_msg}, status=403)
@@ -277,7 +286,7 @@ def share_detail_page(request: HttpRequest, hash_id: str) -> HttpResponse:
 
 def serve_share_raw_handler(request: HttpRequest, hash_id: str) -> HttpResponse:
     """Serve share file inline for authorized previews (enforcing expiration and password)."""
-    share = get_object_or_404(Share.objects.select_related("asset"), hash_id=hash_id)
+    share = _get_share_or_404(hash_id)
     if share.is_expired:
         return HttpResponse("Срок действия ссылки истёк.", status=410)
     if not _has_share_access(request, share):
@@ -292,7 +301,7 @@ def serve_share_raw_handler(request: HttpRequest, hash_id: str) -> HttpResponse:
 
 def download_share_handler(request: HttpRequest, hash_id: str) -> HttpResponse:
     """Download a shared file as an attachment (enforcing expiration and password)."""
-    share = get_object_or_404(Share.objects.select_related("asset"), hash_id=hash_id)
+    share = _get_share_or_404(hash_id)
     if share.is_expired:
         return render(request, "shares/expired.html", {"share": share}, status=410)
     if not _has_share_access(request, share):

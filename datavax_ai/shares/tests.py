@@ -54,6 +54,31 @@ class SharesTests(TestCase):
         self.assertNotContains(detail_resp, "<script>alert(1)</script>")
         self.assertContains(detail_resp, "&lt;script&gt;alert(1)&lt;/script&gt;")
 
+    def test_password_unlock_works_for_readable_slug_links(self) -> None:
+        asset = FileAsset.create_from_bytes(b"top secret", filename="secret.txt")
+        share = create_share_record(asset=asset, title="Secret", user=self.user, password="pass1234")
+        share.slug = "sugar-glass-cloud"
+        share.save(update_fields=["slug"])
+
+        url = reverse("shares:detail", kwargs={"hash_id": share.slug})
+        locked = self.client.get(url)
+        self.assertEqual(locked.status_code, 200)
+        self.assertContains(locked, "Введите пароль")
+
+        wrong = self.client.post(url, {"password": "nope"})
+        self.assertEqual(wrong.status_code, 200)
+        self.assertContains(wrong, "Неверный пароль")
+
+        ok = self.client.post(url, {"password": "pass1234"})
+        self.assertEqual(ok.status_code, 302)
+
+        unlocked = self.client.get(url)
+        self.assertEqual(unlocked.status_code, 200)
+        self.assertContains(unlocked, "Скачать файл")
+
+        raw = self.client.get(reverse("shares:raw", kwargs={"hash_id": share.slug}))
+        self.assertEqual(raw.status_code, 200)
+
     def test_password_protection_hashed_and_enforced_on_raw_and_download(self) -> None:
         asset = FileAsset.create_from_bytes(b"top secret bytes", "secret.txt")
         share = create_share_record(asset=asset, title="Secret", password="my-secret-password", user=self.user)
