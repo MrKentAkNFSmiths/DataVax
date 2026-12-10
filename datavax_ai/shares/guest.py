@@ -15,19 +15,6 @@ GUEST_MAX_ACTIVE = 3
 GUEST_MAX_BYTES = 25 * 1024 * 1024
 GUEST_COOKIE = "dv_guest_id"
 
-TRANSLIT = {
-    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e",
-    "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m",
-    "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u",
-    "ф": "f", "х": "h", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "sch",
-    "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya",
-}
-
-
-def latin(word: str) -> str:
-    return "".join(TRANSLIT.get(char, char) for char in word.lower())
-
-
 def client_ip(request) -> str:
     forwarded = (request.META.get("HTTP_X_FORWARDED_FOR") or "").split(",")[0].strip()
     return forwarded or request.META.get("REMOTE_ADDR") or "0.0.0.0"
@@ -52,9 +39,9 @@ def make_slug() -> str:
     for _ in range(60):
         slug = "-".join(
             [
-                latin(secrets.choice(ADJECTIVES_A)),
-                latin(secrets.choice(ADJECTIVES_B)),
-                latin(secrets.choice(NOUNS)),
+                secrets.choice(ADJECTIVES_A),
+                secrets.choice(ADJECTIVES_B),
+                secrets.choice(NOUNS),
             ]
         )
         if not Share.objects.filter(slug=slug).exists():

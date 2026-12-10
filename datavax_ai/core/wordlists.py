@@ -1,34 +1,34 @@
-"""Word banks for human-readable guest links: two adjectives + one noun."""
+"""English word banks for human-readable guest links: two adjectives and a noun."""
 
 ADJECTIVES_A = [
-    "небесный", "солнечный", "лёгкий", "тихий", "ясный", "влажный",
-    "сахарный", "лунный", "хрустальный", "пушистый", "звонкий", "мятный",
-    "тёплый", "свежий", "морской", "вишнёвый", "радужный", "серебряный",
-    "шёлковый", "весёлый", "быстрый", "смелый", "добрый", "нежный",
-    "яркий", "чистый", "гладкий", "воздушный", "сладкий", "зимний",
-    "летний", "утренний", "вечерний", "звёздный", "бирюзовый", "перламутровый",
-    "ванильный", "медовый", "коралловый", "лазурный", "изумрудный", "туманный",
-    "прозрачный", "маленький", "круглый", "узорный", "блестящий", "золотой",
+    "sky", "sunny", "light", "quiet", "clear", "misty",
+    "sugar", "lunar", "crystal", "fluffy", "ringing", "mint",
+    "warm", "fresh", "sea", "cherry", "rainbow", "silver",
+    "silky", "cheerful", "swift", "brave", "kind", "gentle",
+    "bright", "clean", "smooth", "airy", "sweet", "winter",
+    "summer", "morning", "evening", "starry", "turquoise", "pearly",
+    "vanilla", "honey", "coral", "azure", "emerald", "foggy",
+    "glassy", "tiny", "round", "shining", "golden", "lucky",
 ]
 
 ADJECTIVES_B = [
-    "облачный", "стеклянный", "водный", "мыльный", "зеркальный", "пузырьковый",
-    "пенящийся", "глянцевый", "космический", "цифровой", "весенний", "осенний",
-    "северный", "южный", "горный", "речной", "лесной", "полевой",
-    "шумный", "плавный", "прыгучий", "зефирный", "карамельный", "сливочный",
-    "лимонный", "апельсиновый", "клубничный", "манговый", "кокосовый", "банановый",
-    "шоколадный", "кофейный", "чайный", "сиропный", "снежный", "ледяной",
-    "жемчужный", "атласный", "бархатный", "тонкий", "гибкий", "мягкий",
-    "хвойный", "мандариновый", "персиковый", "арбузный", "нефритовый", "серебристый",
+    "cloudy", "glass", "water", "soap", "mirror", "bubbly",
+    "foamy", "glossy", "cosmic", "digital", "spring", "autumn",
+    "northern", "southern", "mountain", "river", "forest", "field",
+    "noisy", "plush", "bouncy", "marshmallow", "caramel", "creamy",
+    "lemon", "orange", "strawberry", "mango", "coconut", "banana",
+    "chocolate", "coffee", "tea", "syrup", "snow", "icy",
+    "pearl", "satin", "velvet", "thin", "flexible", "soft",
+    "pine", "tangerine", "peach", "melon", "jade", "opal",
 ]
 
 NOUNS = [
-    "облако", "ручей", "фонтан", "пузырь", "дельфин", "пингвин",
-    "кактус", "лимон", "персик", "кит", "ёжик", "кот",
-    "щенок", "лисёнок", "зайчик", "мишка", "дракон", "единорог",
-    "робот", "комета", "планета", "звезда", "луна", "солнце",
-    "радуга", "капля", "волна", "бриз", "сад", "лес",
-    "луг", "остров", "маяк", "замок", "терем", "корабль",
-    "самолёт", "поезд", "велосипед", "самокат", "зонт", "чайник",
-    "чашка", "ложка", "торт", "кекс", "пряник", "мармелад",
+    "cloud", "brook", "fountain", "bubble", "dolphin", "penguin",
+    "cactus", "comet", "planet", "star", "moon", "sun",
+    "aurora", "garden", "meadow", "island", "lighthouse", "castle",
+    "tower", "ship", "plane", "train", "bicycle", "scooter",
+    "umbrella", "teapot", "cup", "spoon", "cake", "muffin",
+    "gingerbread", "marmalade", "kitten", "puppy", "fox", "bunny",
+    "bear", "dragon", "unicorn", "robot", "whale", "hedgehog",
+    "wave", "breeze", "drop", "lantern", "shell", "feather",
 ]
