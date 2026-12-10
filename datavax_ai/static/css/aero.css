@@ -1074,3 +1074,41 @@ textarea:focus {
     inset 0 -12px 24px rgba(50, 175, 210, 0.45),
     0 16px 32px rgba(6, 80, 108, 0.3);
 }
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+@media (max-width: 880px) {
+  .nav-links {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .navbar-inner {
+    padding: 10px 14px;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  .hero-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .main-shell {
+    padding: 18px 14px 40px;
+  }
+
+  .aero-studio,
+  .help-section,
+  .help-hero {
+    padding: 16px;
+    border-radius: 26px;
+  }
+}
