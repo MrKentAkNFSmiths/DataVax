@@ -22,9 +22,9 @@
             {% else %}
                 <a href="{% url 'accounts:sign_up' %}" class="btn btn-primary">Создать свой диск</a>
             {% endif %}
-            <a href="#share-studio" class="btn">Новый шейр / Редактор кода</a>
-            <button type="button" id="formatsToggleBtn" class="btn">Поддерживаемые форматы</button>
+            <a href="#share-studio" class="btn">Создать ссылку</a>
         </div>
+        <button type="button" id="formatsToggleBtn" class="link-quiet">Поддерживаемые форматы</button>
 
         {% if request.user.is_authenticated %}
         <div class="card" style="margin-top:20px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
